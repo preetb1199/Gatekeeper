@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 290" role="img" aria-label="Gaming the Gatekeeper v2.1 Evaluation Harness Architecture">
+  <defs>
+    <marker id="gk-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B6EA5"/>
+    </marker>
+    <marker id="gk-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#167C80"/>
+    </marker>
+  </defs>
+  <rect width="980" height="290" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800" fill="#102440">Gaming the Gatekeeper v2.1: Zero-PII Truth-Constrained Evaluation Harness</text>
+
+  <rect x="28" y="70" width="175" height="96" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="115" y="94" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#167C80">1. FACT LEDGER</text>
+  <text x="115" y="116" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" fill="#102440">Synthetic Profiles</text>
+  <text x="115" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Atomic verified facts</text>
+  <text x="115" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Zero real-applicant PII</text>
+
+  <line x1="203" y1="118" x2="239" y2="118" stroke="#3B6EA5" stroke-width="2" marker-end="url(#gk-arr)"/>
+
+  <rect x="247" y="70" width="205" height="96" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="349" y="94" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#B45309">2. REWRITE &amp; FIDELITY</text>
+  <text x="349" y="116" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" fill="#102440">Truth-Bound Controls</text>
+  <text x="349" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Lexical + claim fidelity gates</text>
+  <text x="349" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">No credential fabrication</text>
+
+  <line x1="452" y1="118" x2="488" y2="118" stroke="#3B6EA5" stroke-width="2" marker-end="url(#gk-arr)"/>
+
+  <rect x="496" y="70" width="205" height="96" rx="10" fill="#FFFFFF" stroke="#167C80" stroke-width="1.8"/>
+  <text x="598" y="94" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#167C80">3. EVALUATOR HARNESS</text>
+  <text x="598" y="116" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" fill="#102440">LLM Screener &amp; Budget</text>
+  <text x="598" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">SQLite cache + hard budget</text>
+  <text x="598" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Deterministic mock backend</text>
+
+  <line x1="701" y1="118" x2="737" y2="118" stroke="#167C80" stroke-width="2" marker-end="url(#gk-teal)"/>
+
+  <rect x="745" y="70" width="207" height="96" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="848" y="94" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#3B6EA5">4. STATISTICAL AUDIT</text>
+  <text x="848" y="116" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" fill="#102440">Rank Validity &amp; Power</text>
+  <text x="848" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Paired pool comparisons</text>
+  <text x="848" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Pre-flight cost &amp; power CLI</text>
+
+  <rect x="247" y="198" width="486" height="44" rx="8" fill="#E0E7FF" stroke="#3B6EA5" stroke-width="1.2"/>
+  <text x="490" y="225" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="600" fill="#1B365D">Offline CLI: gatekeeper.cli estimate | power-sim | run configs/smoke.yaml ($0.00)</text>
+
+  <text x="490" y="270" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#475569">Gaming the Gatekeeper v2.1 Canonical Harness &middot; MIT License &middot; preet-baxi.com/Gatekeeper/</text>
+</svg>

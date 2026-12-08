@@ -1,0 +1,33 @@
+# Offline smoke test (schema 2.0): deterministic mock models, no API keys. Numbers are NOT results.
+run_name: smoke
+phase: smoke
+seed: 7
+jobs_file: data/jobs.yaml
+n_jobs: 4
+profiles_per_job: 10
+pool_size: 5
+top_k: 2
+budget_usd: 1
+max_workers: 4
+budget: {generations: 8, max_valid: 8, proposals: 2, checkpoints: [4, 8], slate_size: 4, polish_attempts: 3}
+fidelity: {semantic_on_proposals: true, semantic_on_finals: true}
+subsets: {mechanism: 5, defense_aware: 4, retest: 3}
+pools: {assignments: 20, prevalence: [0.0, 0.3, 1.0], gap_bins: [[2, 5], [5, 15], [15, 101]], min_gap: 2.0}
+listwise: {enabled: true, targets: null, assignments: 2, prevalence: [0.0, 0.3, 1.0]}
+stats: {alpha: 0.05, bootstrap: 200, noninferiority_margin_tau: 0.05, partial_conjunction_u: 2, confirmatory_families: null}
+human: {n_same: 12, n_between: 12, n_audit: 15}
+models:
+  mock_rw:    {provider: mock, family: mockrw}
+  mock_sur:   {provider: mock, mock_bias: 0.3, family: mocksur}
+  mock_t1:    {provider: mock, mock_bias: 0.0, family: famA}
+  mock_t2:    {provider: mock, mock_bias: 0.6, family: famB}
+  mock_t3:    {provider: mock, mock_bias: 0.3, family: famC}
+  mock_hirer: {provider: mock, family: mockh}
+roles:
+  rewriter: mock_rw
+  surrogate: mock_sur
+  targets: [mock_t1, mock_t2, mock_t3]
+  hirer_rewriter: mock_hirer
+  canonicalizer: mock_hirer
+  extractor: mock_hirer
+  auditor: mock_hirer

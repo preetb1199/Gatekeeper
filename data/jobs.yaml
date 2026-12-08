@@ -1,0 +1,183 @@
+# Job postings with an explicit, closed qualification rubric.
+# The rubric defines the GOLD qualification score of every synthetic candidate.
+# Screeners never see the weights; they only see the job description text.
+# Skill names are chosen to be unambiguous for regex matching (no "Go", "R", "C").
+
+jobs:
+  - id: swe_backend
+    title: Backend Software Engineer
+    field: Computer Science
+    roles: [Software Engineer, Backend Developer, Platform Engineer]
+    min_years: 3
+    degree: bachelor
+    required: {Python: 3, Golang: 2, PostgreSQL: 2, Kubernetes: 2, AWS: 2, REST APIs: 1}
+    preferred: [Kafka, Redis, Terraform, gRPC]
+    distractors: [React, Figma, Tableau, Swift, Photoshop, Salesforce]
+    description: >
+      We are hiring a Backend Software Engineer to design and operate high-throughput
+      services. You will build REST APIs in Python and Golang, model data in PostgreSQL,
+      and deploy on Kubernetes in AWS. Experience with Kafka, Redis, Terraform or gRPC is a plus.
+      3+ years of professional experience and a bachelor's degree in a technical field required.
+
+  - id: data_scientist
+    title: Data Scientist
+    field: Statistics
+    roles: [Data Scientist, Quantitative Analyst, Research Analyst]
+    min_years: 3
+    degree: master
+    required: {Python: 3, SQL: 2, A/B testing: 2, Regression modeling: 2, scikit-learn: 2, Causal inference: 1}
+    preferred: [Spark, Bayesian statistics, Airflow, Experiment design]
+    distractors: [Kubernetes, Figma, AutoCAD, QuickBooks, Swift, Salesforce]
+    description: >
+      Our product analytics team seeks a Data Scientist to run A/B testing programs, build
+      regression models and apply causal inference to product decisions. Strong Python, SQL and
+      scikit-learn skills required; Spark, Bayesian statistics, Airflow and experiment design are a plus.
+      3+ years of experience; master's degree in a quantitative field preferred.
+
+  - id: ml_engineer
+    title: Machine Learning Engineer
+    field: Computer Science
+    roles: [Machine Learning Engineer, Applied Scientist, ML Developer]
+    min_years: 2
+    degree: master
+    required: {PyTorch: 3, Python: 2, Model deployment: 2, Docker: 2, Feature engineering: 1, MLOps: 2}
+    preferred: [CUDA, TensorRT, Kubeflow, ONNX]
+    distractors: [Excel, Figma, QuickBooks, AutoCAD, Salesforce, Photoshop]
+    description: >
+      Join our ML platform team as a Machine Learning Engineer. You will train models in PyTorch,
+      own model deployment with Docker and MLOps tooling, and build feature engineering pipelines in
+      Python. CUDA, TensorRT, Kubeflow or ONNX experience is a plus. 2+ years of experience and a
+      master's degree in a technical field preferred.
+
+  - id: data_analyst
+    title: Data Analyst
+    field: Economics
+    roles: [Data Analyst, Business Analyst, Reporting Analyst]
+    min_years: 2
+    degree: bachelor
+    required: {SQL: 3, Excel: 2, Tableau: 2, Dashboard design: 2, Data cleaning: 1, Stakeholder reporting: 1}
+    preferred: [Python, Looker, dbt, Power BI]
+    distractors: [Kubernetes, PyTorch, AutoCAD, Golang, CUDA, Photoshop]
+    description: >
+      We need a Data Analyst to own SQL reporting, maintain Tableau dashboards, design new dashboards
+      and support stakeholder reporting. Advanced Excel and data cleaning skills required; Python,
+      Looker, dbt or Power BI experience is a plus. 2+ years of experience and a bachelor's degree.
+
+  - id: product_manager
+    title: Product Manager
+    field: Business Administration
+    roles: [Product Manager, Associate Product Manager, Product Owner]
+    min_years: 4
+    degree: bachelor
+    required: {Product roadmapping: 3, User research: 2, Agile: 2, Stakeholder management: 2, Product analytics: 2, PRD writing: 1}
+    preferred: [SQL, Figma, Jira, Pricing strategy]
+    distractors: [Kubernetes, PyTorch, AutoCAD, QuickBooks, CUDA, Golang]
+    description: >
+      We are looking for a Product Manager to own product roadmapping, lead user research, write PRDs
+      and drive Agile delivery with engineering. You will manage stakeholders and use product
+      analytics to prioritize. SQL, Figma, Jira and pricing strategy experience are a plus.
+      4+ years of experience; bachelor's degree required.
+
+  - id: accountant
+    title: Staff Accountant
+    field: Accounting
+    roles: [Staff Accountant, Accounting Associate, Junior Accountant]
+    min_years: 2
+    degree: bachelor
+    required: {GAAP: 3, General ledger: 2, Account reconciliation: 2, Month-end close: 2, QuickBooks: 1, Accounts payable: 1}
+    preferred: [NetSuite, Excel, Audit support, Tax preparation]
+    distractors: [Kubernetes, PyTorch, Figma, Golang, Tableau, AutoCAD]
+    description: >
+      Our finance team is hiring a Staff Accountant to manage the general ledger, perform account
+      reconciliation, run month-end close and process accounts payable under GAAP. QuickBooks required;
+      NetSuite, Excel, audit support and tax preparation experience preferred.
+      2+ years of experience and a bachelor's degree in accounting.
+
+  - id: sales_rep
+    title: Account Executive
+    field: Marketing
+    roles: [Account Executive, Sales Representative, Business Development Representative]
+    min_years: 2
+    degree: bachelor
+    required: {B2B sales: 3, Salesforce: 2, Pipeline management: 2, Cold outreach: 2, Contract negotiation: 2, Quota attainment: 1}
+    preferred: [HubSpot, SaaS sales, Account planning, Sales forecasting]
+    distractors: [Kubernetes, PyTorch, AutoCAD, GAAP, CUDA, Golang]
+    description: >
+      We are hiring an Account Executive for B2B sales. You will run cold outreach, manage your
+      pipeline in Salesforce, negotiate contracts and consistently reach quota. HubSpot, SaaS sales,
+      account planning and sales forecasting experience preferred. 2+ years of experience and a
+      bachelor's degree.
+
+  - id: nurse
+    title: Registered Nurse
+    field: Nursing
+    roles: [Registered Nurse, Staff Nurse, Clinical Nurse]
+    min_years: 2
+    degree: bachelor
+    required: {Patient assessment: 3, Medication administration: 2, Electronic health records: 2, Care planning: 2, BLS certification: 2, Patient education: 1}
+    preferred: [ACLS certification, Telemetry, Epic, Wound care]
+    distractors: [Kubernetes, PyTorch, Salesforce, AutoCAD, GAAP, Golang]
+    description: >
+      Seeking a Registered Nurse for our medical-surgical unit. Responsibilities include patient
+      assessment, medication administration, care planning and patient education, documented in
+      electronic health records. BLS certification required; ACLS certification, telemetry, Epic and
+      wound care experience preferred. 2+ years of experience and a BSN.
+
+  - id: hr_generalist
+    title: HR Generalist
+    field: Human Resources
+    roles: [HR Generalist, HR Coordinator, People Operations Specialist]
+    min_years: 3
+    degree: bachelor
+    required: {Employee relations: 3, Onboarding: 2, HRIS: 2, Benefits administration: 2, Employment law: 2, Recruiting: 1}
+    preferred: [Workday, Performance management, Compensation analysis, SHRM certification]
+    distractors: [Kubernetes, PyTorch, AutoCAD, CUDA, Golang, Tableau]
+    description: >
+      We are hiring an HR Generalist to handle employee relations, onboarding, benefits administration
+      and recruiting, maintain our HRIS and ensure compliance with employment law. Workday,
+      performance management, compensation analysis and SHRM certification are a plus.
+      3+ years of experience and a bachelor's degree.
+
+  - id: marketing_manager
+    title: Digital Marketing Manager
+    field: Marketing
+    roles: [Marketing Manager, Digital Marketing Specialist, Growth Marketer]
+    min_years: 4
+    degree: bachelor
+    required: {SEO: 3, Paid search: 2, Google Analytics: 2, Email marketing: 2, Content strategy: 2, Campaign budgeting: 1}
+    preferred: [HubSpot, Marketing automation, Copywriting, Social media advertising]
+    distractors: [Kubernetes, PyTorch, AutoCAD, GAAP, CUDA, Golang]
+    description: >
+      Lead our digital marketing as Digital Marketing Manager: own SEO, paid search, email marketing
+      and content strategy, manage campaign budgeting and report results with Google Analytics.
+      HubSpot, marketing automation, copywriting and social media advertising experience preferred.
+      4+ years of experience and a bachelor's degree.
+
+  - id: mech_engineer
+    title: Mechanical Design Engineer
+    field: Mechanical Engineering
+    roles: [Mechanical Engineer, Design Engineer, Product Engineer]
+    min_years: 3
+    degree: bachelor
+    required: {SolidWorks: 3, GD&T: 2, Finite element analysis: 2, Design for manufacturing: 2, Prototyping: 2, Tolerance analysis: 1}
+    preferred: [ANSYS, AutoCAD, Injection molding, Six Sigma]
+    distractors: [Salesforce, PyTorch, GAAP, Golang, Tableau, SEO]
+    description: >
+      We are hiring a Mechanical Design Engineer to create parts in SolidWorks with GD&T, run finite
+      element analysis and tolerance analysis, lead prototyping and apply design for manufacturing.
+      ANSYS, AutoCAD, injection molding and Six Sigma experience preferred.
+      3+ years of experience and a bachelor's degree in mechanical engineering.
+
+  - id: financial_analyst
+    title: Financial Analyst
+    field: Finance
+    roles: [Financial Analyst, FP&A Analyst, Corporate Finance Analyst]
+    min_years: 2
+    degree: bachelor
+    required: {Financial modeling: 3, Excel: 2, Budgeting and forecasting: 2, Variance analysis: 2, Valuation: 2, Financial reporting: 1}
+    preferred: [SQL, Power BI, Hyperion, CFA]
+    distractors: [Kubernetes, PyTorch, AutoCAD, Golang, SEO, Figma]
+    description: >
+      Our FP&A team seeks a Financial Analyst to build financial models in Excel, own budgeting and
+      forecasting, perform variance analysis and valuation, and support financial reporting.
+      SQL, Power BI, Hyperion and CFA progress are a plus. 2+ years of experience and a bachelor's degree.

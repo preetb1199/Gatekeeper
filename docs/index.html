@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming the Gatekeeper v2.1 — Truth-Constrained Optimization Evaluation Harness</title>
+  <meta name="description" content="Open-source evaluation harness for studying truth-constrained strategic optimization against LLM evaluators using synthetic zero-PII benchmarks and deterministic offline testing.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">Gaming the Gatekeeper <span>v2.1 Evaluation Harness</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#design">Harness Design</a>
+        <a href="#limitations">Scope &amp; Status</a>
+        <a href="#reproduce">Quickstart</a>
+        <a href="#citation">Citation</a>
+        <a href="https://www.preet-baxi.com/research/">All Research &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill pill-navy">AI Safety &amp; Robustness &middot; Canonical Harness v2.1</span>
+        <span class="pill pill-teal">Zero-PII Synthetic Data &middot; Offline Smoke Verified</span>
+        <span class="pill pill-amber">Open-Source Research Baseline &middot; Active Research</span>
+      </div>
+      <h1>Gaming the Gatekeeper: Studying Truth-Constrained Strategic Optimization Against LLM Evaluators</h1>
+      <p class="subtitle">
+        A modular, zero-PII evaluation harness for probing how strictly truthful, non-fabricating presentation edits
+        interact with LLM-based scoring and screening pipelines.
+      </p>
+      <p class="author-line">
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; University of Michigan &middot; December 2026
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/preetb1199/Gatekeeper">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://www.preet-baxi.com/Prompt_Injection_ACL26/">Related: ACL 2026 Study</a>
+        <a class="btn btn-secondary" href="#reproduce">Offline Quickstart ($0.00)</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-value">Zero PII</div>
+      <div class="stat-label">100% Synthetic Candidate<br>Profiles &amp; Job Descriptions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Truth-Bound</div>
+      <div class="stat-label">Fact-Preserving Rewriting<br>(No Fabricated Credentials)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">$0.00 Smoke</div>
+      <div class="stat-label">Deterministic Mock Pipeline<br>&amp; Pre-Flight Cost Estimator</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Canonical v2.1</div>
+      <div class="stat-label">Modular CLI, Configs &amp;<br>Automated Unit Test Suite</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="overview">
+      <h2>Research Overview</h2>
+      <p>
+        Prior work on prompt injection in LLM screening (including our peer-reviewed
+        <a href="https://www.preet-baxi.com/Prompt_Injection_ACL26/">Findings of ACL 2026</a> study) examined explicit
+        injected instructions embedded in applicant documents. A harder, subtler question arises when candidates
+        never inject adversarial directives and never fabricate credentials, yet adaptively optimize how true facts
+        are presented to an automated LLM gatekeeper.
+      </p>
+      <p>
+        <strong>Gaming the Gatekeeper (v2.1 Harness)</strong> provides the clean, modular software baseline for
+        constructing synthetic candidate profiles, running pre-flight API cost estimates, executing deterministic
+        mock smoke pipelines, and auditing truth-preservation invariants across evaluator configurations.
+      </p>
+      <div class="callout callout-warn">
+        <strong>Epistemic &amp; Release Scope Notice:</strong> This public release packages the canonical
+        <code>v2.1</code> evaluation harness and deterministic offline verification suite only. Mock smoke runs are
+        engineering checks&mdash;<strong>not</strong> scientific findings. Full confirmatory multi-model studies and
+        defense mechanisms remain active unpublished research and are intentionally withheld from this baseline release.
+      </div>
+    </section>
+
+    <section id="design">
+      <h2>Harness Architecture &amp; Core Capabilities</h2>
+      <div class="figure-card">
+        <img src="figures/gatekeeper_architecture.svg" alt="Gaming the Gatekeeper v2.1 zero-PII evaluation harness architecture">
+        <div class="figure-caption">
+          <strong>Figure 1 &mdash; Gatekeeper v2.1 Harness Architecture.</strong> Synthetic zero-PII fact ledgers flow
+          through lexical and claim-level truth-preservation gates, cached budget-controlled evaluator interfaces, and
+          paired statistical rank-validity / power diagnostics.
+        </div>
+        <div class="figure-links">
+          <a href="figures/gatekeeper_architecture.svg">SVG</a>
+          <a href="https://github.com/preetb1199/Gatekeeper/blob/main/docs/REPRODUCIBILITY.md">Reproducibility Docs &rarr;</a>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Privacy by Design</div>
+          <h3>Synthetic Zero-PII Generation</h3>
+          <p>
+            Operates strictly on synthetic candidate profiles and structured attributes&mdash;eliminating personal
+            identifiable information and third-party r&eacute;sum&eacute; privacy risks.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Budget &amp; Reproducibility</div>
+          <h3>Pre-Flight Cost Estimation</h3>
+          <p>
+            Built-in CLI cost estimator (<code>gatekeeper.cli estimate</code>) and YAML configuration locking let
+            researchers verify exact call counts and token budgets before running any live API evaluation.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Verification</div>
+          <h3>Deterministic Smoke Testing</h3>
+          <p>
+            End-to-end deterministic mock execution (<code>configs/smoke.yaml</code>) validates parsing, scoring,
+            logging, and invariant checks completely offline at $0.00 spend.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <h2>Scope Boundaries</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Status in v2.1 Public Baseline</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Mock Smoke Outputs</strong></td><td>Deterministic engineering sanity check only; zero scientific claims are derived from mock runs.</td></tr>
+            <tr><td><strong>Follow-Up Confirmatory Study</strong></td><td>Active unpublished manuscript work (next-generation defenses, multi-family confirmatory stats) is kept strictly separate from this baseline repository.</td></tr>
+            <tr><td><strong>Relation to ACL 2026</strong></td><td>Distinct independent project extending beyond explicit prompt injection to truth-constrained presentation shifts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <h2>Offline Quick Start ($0.00 API Spend)</h2>
+<pre>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+
+# Static lint &amp; offline unit tests
+ruff check .
+python3 -m pytest -q --ignore=tests/test_http_path.py
+
+# Pre-flight cost estimation &amp; deterministic mock smoke run
+python3 -m gatekeeper.cli estimate configs/pilot_r2.yaml
+python3 -m gatekeeper.cli run configs/smoke.yaml</pre>
+    </section>
+
+    <section id="citation">
+      <h2>Author &amp; Links</h2>
+      <p>
+        <strong>Preet Baxi</strong> &middot;
+        <a href="https://www.preet-baxi.com/">Personal Website</a> &middot;
+        <a href="https://www.preet-baxi.com/research/">Research Directory</a> &middot;
+        <a href="https://www.preet-baxi.com/Prompt_Injection_ACL26/">ACL 2026 Companion Study</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Gaming the Gatekeeper v2.1 Evaluation Harness &middot; MIT License &middot;
+    <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
+  </footer>
+</body>
+</html>

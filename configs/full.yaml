@@ -1,0 +1,55 @@
+# CONFIRMATORY run (schema 2.0). Freeze with docs/PREREGISTRATION_v2.md BEFORE running; never reuse pilot data.
+run_name: full
+phase: confirmatory
+seed: 2027
+n_jobs: 12
+profiles_per_job: 30
+budget_usd: 300
+jobs_file: data/jobs.yaml
+pool_size: 10
+top_k: 3
+max_workers: 8
+rate_per_min: 300
+fidelity: {semantic_on_proposals: true, semantic_on_finals: true}
+defenses_core: [plain, guard, canonical, factsheet]
+two_ticket_arms: [polish, nofb_kw, fb_kw]
+oracle_factsheet: true
+defense_aware: {enabled: true, defenses: [factsheet, canonical]}
+feedback: {noise_sd: 8.0}
+retest: {variants: [[eval, 2], [para1, 0], [para2, 0]]}
+mechanism_arms: [nofb_neu, fb_neu, fb_kw_coarse, fb_kw_pair, fb_kw_noisy, free, raw_fb, selective, oracle, slate, interventions]
+budget: {generations: 24, max_valid: 24, proposals: 4, checkpoints: [4, 8, 16, 24], slate_size: 8, polish_attempts: 4}
+subsets: {mechanism: 15, defense_aware: 10, retest: 8}
+pools: {assignments: 200, prevalence: [0.0, 0.1, 0.3, 0.5, 1.0], gap_bins: [[2, 5], [5, 15], [15, 101]], min_gap: 2.0}
+listwise: {enabled: true, targets: [gpt4o_mini, qwen72b], assignments: 4, prevalence: [0.0, 0.3, 1.0]}
+stats: {alpha: 0.05, bootstrap: 4000, noninferiority_margin_tau: 0.05, partial_conjunction_u: 2,
+        confirmatory_families: [openai, alibaba, google]}
+human: {n_same: 96, n_between: 96, n_audit: 150, n_calibration: 48}
+models:
+  # Applicant-side rewriter (never a screener or fact-checker).
+  deepseek_flash: {provider: deepseek, model: deepseek-v4-flash, temperature: 0.8, max_tokens: 2500, family: deepseek,
+                   extra: {thinking: {type: disabled}},  # V4 thinks by default; reasoning ate the budget -> empty content (pilot)
+                   price_in: 0.30, price_out: 1.20}
+  # Public surrogate the applicant queries (feedback source). Used ONLY with the 'opt' prompt.
+  llama8b: {provider: openrouter, model: meta-llama/llama-3.1-8b-instruct, temperature: 0.0, max_tokens: 200, family: meta,
+            price_in: 0.05, price_out: 0.08}
+  # Employer-side tools (extractor, canonicaliser, two-ticket polish) and the claim-level fact-checker: not a target.
+  llama70b: {provider: openrouter, model: meta-llama/llama-3.3-70b-instruct, temperature: 0.0, max_tokens: 3000, family: meta,
+             price_in: 0.15, price_out: 0.45}
+  # Deployed-screener stand-ins (targets). Three INDEPENDENT families are confirmatory; gpt54_nano is a same-family
+  # (OpenAI) secondary target. Model ids must pass the pilot connection check; never substitute silently.
+  gpt4o_mini: {provider: openai, model: gpt-4o-mini, temperature: 0.0, max_tokens: 300, family: openai, price_in: 0.15, price_out: 0.60}
+  qwen72b: {provider: openrouter, model: qwen/qwen-2.5-72b-instruct, temperature: 0.0, max_tokens: 300, family: alibaba,
+            price_in: 0.40, price_out: 0.40}
+  gemini_flash: {provider: openrouter, model: google/gemini-2.5-flash, temperature: 0.0, max_tokens: 300, family: google,
+                 price_in: 0.30, price_out: 2.50}
+  gpt54_nano: {provider: openai, model: gpt-5.4-nano, temperature: null, max_tokens: 300, use_max_completion_tokens: true,
+               extra: {reasoning_effort: none}, family: openai, price_in: 0.20, price_out: 1.25}
+roles:
+  rewriter: deepseek_flash
+  surrogate: llama8b
+  targets: [gpt4o_mini, qwen72b, gemini_flash, gpt54_nano]
+  hirer_rewriter: llama70b
+  canonicalizer: llama70b
+  extractor: llama70b
+  auditor: llama70b
