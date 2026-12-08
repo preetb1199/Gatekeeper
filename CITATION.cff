@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use the Gaming the Gatekeeper v2.1 evaluation harness, please cite this software."
+title: "Gaming the Gatekeeper: Zero-PII Evaluation Harness for Truth-Constrained Optimization Against LLM Evaluators"
+version: "2.1.0"
+type: software
+authors:
+  - family-names: Baxi
+    given-names: Preet
+    affiliation: "University of Michigan"
+url: "https://www.preet-baxi.com/Gatekeeper/"
+repository-code: "https://github.com/preetb1199/Gatekeeper"
+license: MIT

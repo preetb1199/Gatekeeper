@@ -3,21 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gaming the Gatekeeper v2.1 — Truth-Constrained Optimization Evaluation Harness</title>
-  <meta name="description" content="Open-source evaluation harness for studying truth-constrained strategic optimization against LLM evaluators using synthetic zero-PII benchmarks and deterministic offline testing.">
+  <title>Gaming the Gatekeeper v2.1 — Zero-PII Truth-Constrained Evaluation Harness</title>
+  <meta name="description" content="Open-source zero-PII evaluation harness for studying truth-constrained strategic optimization against LLM evaluators with exact SciPy-free Student-t inference and Monte-Carlo power diagnostics.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-global-nav" aria-label="Site navigation">
+    <div class="site-global-inner">
+      <a class="site-global-brand" href="https://www.preet-baxi.com/">Preet Baxi</a>
+      <nav class="site-global-links">
+        <a href="https://www.preet-baxi.com/">Home</a>
+        <a href="https://www.preet-baxi.com/research/" aria-current="page">Research</a>
+        <a href="https://www.preet-baxi.com/publications.html">Publications</a>
+        <a href="https://www.preet-baxi.com/#about">About</a>
+        <a href="https://www.preet-baxi.com/#contact">Contact</a>
+      </nav>
+      <a class="site-global-cv" href="https://www.preet-baxi.com/assets/Preet_Baxi_CV.pdf" target="_blank" rel="noopener noreferrer">CV &#8599;</a>
+    </div>
+  </header>
   <nav class="top-nav">
     <div class="nav-inner">
       <a class="brand" href="#">Gaming the Gatekeeper <span>v2.1 Evaluation Harness</span></a>
       <div class="nav-links">
         <a href="#overview">Overview</a>
-        <a href="#design">Harness Design</a>
-        <a href="#limitations">Scope &amp; Status</a>
-        <a href="#reproduce">Quickstart</a>
-        <a href="#citation">Citation</a>
-        <a href="https://www.preet-baxi.com/research/">All Research &rarr;</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#findings">Key Audits</a>
+        <a href="#figures">Figures</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#author">Author</a>
       </div>
     </div>
   </nav>
@@ -26,21 +41,22 @@
     <div class="hero-inner">
       <div class="pill-row">
         <span class="pill pill-navy">AI Safety &amp; Robustness &middot; Canonical Harness v2.1</span>
-        <span class="pill pill-teal">Zero-PII Synthetic Data &middot; Offline Smoke Verified</span>
-        <span class="pill pill-amber">Open-Source Research Baseline &middot; Active Research</span>
+        <span class="pill pill-teal">Zero-PII Synthetic Data &middot; 65/65 Offline Tests</span>
+        <span class="pill pill-amber">Open-Source Harness &middot; Active Manuscript Private</span>
       </div>
-      <h1>Gaming the Gatekeeper: Studying Truth-Constrained Strategic Optimization Against LLM Evaluators</h1>
+      <h1>Gaming the Gatekeeper: Zero-PII Evaluation Harness for Truth-Constrained Optimization</h1>
       <p class="subtitle">
-        A modular, zero-PII evaluation harness for probing how strictly truthful, non-fabricating presentation edits
-        interact with LLM-based scoring and screening pipelines.
+        A modular, audited Python framework pairing atomic fact ledgers, claim-level fidelity gates, pre-flight
+        API cost estimation, and exact small-cluster statistical power diagnostics for LLM evaluator auditing.
       </p>
       <p class="author-line">
         <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; University of Michigan &middot; December 2026
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/preetb1199/Gatekeeper">GitHub Repository</a>
+        <a class="btn btn-secondary" href="GATEKEEPER_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/Gatekeeper/blob/main/docs/MATHEMATICS.md">Mathematical Foundations</a>
         <a class="btn btn-secondary" href="https://www.preet-baxi.com/Prompt_Injection_ACL26/">Related: ACL 2026 Study</a>
-        <a class="btn btn-secondary" href="#reproduce">Offline Quickstart ($0.00)</a>
       </div>
     </div>
   </header>
@@ -48,131 +64,271 @@
   <div class="stat-strip">
     <div class="stat-card">
       <div class="stat-value">Zero PII</div>
-      <div class="stat-label">100% Synthetic Candidate<br>Profiles &amp; Job Descriptions</div>
+      <div class="stat-label">100% Synthetic Candidate<br>Fact Ledgers &amp; Rubrics</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value">Truth-Bound</div>
-      <div class="stat-label">Fact-Preserving Rewriting<br>(No Fabricated Credentials)</div>
+      <div class="stat-value">65 / 65</div>
+      <div class="stat-label">Offline Unit &amp; Regression<br>Tests Passing (0 Ruff)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">7 Fixes</div>
+      <div class="stat-label">Audited Statistical &amp;<br>Determinism Bugs Closed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">5.9% Type-I</div>
+      <div class="stat-label">Exact Student-t Restored<br>(vs. 7.3% Gaussian Bug)</div>
     </div>
     <div class="stat-card">
       <div class="stat-value">$0.00 Smoke</div>
-      <div class="stat-label">Deterministic Mock Pipeline<br>&amp; Pre-Flight Cost Estimator</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-value">Canonical v2.1</div>
-      <div class="stat-label">Modular CLI, Configs &amp;<br>Automated Unit Test Suite</div>
+      <div class="stat-label">Deterministic Mock Runner<br>&amp; Pre-Flight Cost CLI</div>
     </div>
   </div>
 
   <main>
     <section id="overview">
-      <h2>Research Overview</h2>
+      <h2>Research Overview &amp; Motivation</h2>
       <p>
-        Prior work on prompt injection in LLM screening (including our peer-reviewed
-        <a href="https://www.preet-baxi.com/Prompt_Injection_ACL26/">Findings of ACL 2026</a> study) examined explicit
-        injected instructions embedded in applicant documents. A harder, subtler question arises when candidates
-        never inject adversarial directives and never fabricate credentials, yet adaptively optimize how true facts
-        are presented to an automated LLM gatekeeper.
+        Our peer-reviewed <a href="https://www.preet-baxi.com/Prompt_Injection_ACL26/">Findings of ACL 2026</a> study
+        examined overt self-promotional prompt injections embedded in applicant documents. A harder, subtler question
+        arises when applicants never inject adversarial directives and never fabricate credentials, yet optimize how
+        verified true facts are presented to an automated LLM evaluator.
       </p>
       <p>
-        <strong>Gaming the Gatekeeper (v2.1 Harness)</strong> provides the clean, modular software baseline for
-        constructing synthetic candidate profiles, running pre-flight API cost estimates, executing deterministic
-        mock smoke pipelines, and auditing truth-preservation invariants across evaluator configurations.
+        <strong>Gaming the Gatekeeper v2.1</strong> packages the clean, zero-PII evaluation harness&mdash;combining
+        atomic fact ledgers, lexical and claim-level fidelity gates, SHA-256 SQLite caching, pre-flight API cost
+        estimation, and exact SciPy-free small-cluster Student-<em>t</em> statistical power diagnostics.
       </p>
       <div class="callout callout-warn">
-        <strong>Epistemic &amp; Release Scope Notice:</strong> This public release packages the canonical
-        <code>v2.1</code> evaluation harness and deterministic offline verification suite only. Mock smoke runs are
-        engineering checks&mdash;<strong>not</strong> scientific findings. Full confirmatory multi-model studies and
-        defense mechanisms remain active unpublished research and are intentionally withheld from this baseline release.
+        <strong>Epistemic &amp; Pre-Publication Notice:</strong> This release packages the audited <code>v2.1</code>
+        evaluation harness and Monte-Carlo design diagnostics only. Deterministic mock smoke runs verify software
+        correctness&mdash;<strong>not</strong> empirical LLM claims. Active follow-up multi-model confirmatory studies
+        and next-generation defense results remain private until publication.
       </div>
     </section>
 
-    <section id="design">
-      <h2>Harness Architecture &amp; Core Capabilities</h2>
+    <section id="architecture">
+      <h2>Harness Architecture &amp; Verification Pipeline</h2>
       <div class="figure-card">
-        <img src="figures/gatekeeper_architecture.svg" alt="Gaming the Gatekeeper v2.1 zero-PII evaluation harness architecture">
+        <img src="figures/fig01_architecture_pipeline.png" alt="Gatekeeper v2.1 zero-PII evaluation harness architecture">
         <div class="figure-caption">
-          <strong>Figure 1 &mdash; Gatekeeper v2.1 Harness Architecture.</strong> Synthetic zero-PII fact ledgers flow
-          through lexical and claim-level truth-preservation gates, cached budget-controlled evaluator interfaces, and
-          paired statistical rank-validity / power diagnostics.
+          <strong>Figure 1 &mdash; Gatekeeper v2.1 Canonical Architecture.</strong> End-to-end synthetic fact ledger,
+          truth-preservation gates, cached provider-agnostic client, paired slate assignment, and exact small-cluster inference.
         </div>
         <div class="figure-links">
-          <a href="figures/gatekeeper_architecture.svg">SVG</a>
-          <a href="https://github.com/preetb1199/Gatekeeper/blob/main/docs/REPRODUCIBILITY.md">Reproducibility Docs &rarr;</a>
+          <a href="figures/fig01_architecture_pipeline.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig01_architecture_pipeline.svg">SVG</a>
+          <a href="figures/pdf/fig01_architecture_pipeline.pdf">PDF</a>
+          <a href="https://github.com/preetb1199/Gatekeeper/blob/main/docs/ARCHITECTURE.md">Architecture Docs &rarr;</a>
         </div>
       </div>
+    </section>
+
+    <section id="findings">
+      <h2>Audited Statistical &amp; Engineering Diagnostics</h2>
       <div class="grid-3">
         <div class="card">
-          <div class="card-tag">Privacy by Design</div>
-          <h3>Synthetic Zero-PII Generation</h3>
+          <div class="card-tag">Small-Cluster Inference</div>
+          <h3>Exact SciPy-Free Student-t</h3>
           <p>
-            Operates strictly on synthetic candidate profiles and structured attributes&mdash;eliminating personal
-            identifiable information and third-party r&eacute;sum&eacute; privacy risks.
+            Replaced silent Gaussian fallback (<code>z = 1.960</code>, which inflated <code>df = 11</code> Type-I error
+            to <strong>7.3%</strong>) with exact incomplete-beta inversion (<code>t = 2.201</code>, restoring calibrated
+            <strong>5.9%</strong> Type-I / <strong>93.9%</strong> coverage).
           </p>
         </div>
         <div class="card">
-          <div class="card-tag">Budget &amp; Reproducibility</div>
-          <h3>Pre-Flight Cost Estimation</h3>
+          <div class="card-tag warn">Crossed-Target Audit</div>
+          <h3>16.3% Unseen-Model Inflation</h3>
           <p>
-            Built-in CLI cost estimator (<code>gatekeeper.cli estimate</code>) and YAML configuration locking let
-            researchers verify exact call counts and token budgets before running any live API evaluation.
+            Monte-Carlo design simulations proved 1-way occupation clustering inflates Type-I error to
+            <strong>16.3%</strong> (<strong>75.2%</strong> coverage) when extrapolating to unseen LLMs, motivating
+            multi-family partial-conjunction bounds.
           </p>
         </div>
         <div class="card">
-          <div class="card-tag">Verification</div>
-          <h3>Deterministic Smoke Testing</h3>
+          <div class="card-tag">Power Rebalancing</div>
+          <h3>Heterogeneity Sensitivity</h3>
           <p>
-            End-to-end deterministic mock execution (<code>configs/smoke.yaml</code>) validates parsing, scoring,
-            logging, and invariant checks completely offline at $0.00 spend.
+            At <code>J = 12</code> occupations, 1-point effect power drops from <strong>75.0%</strong>
+            (&sigma;<sub>job</sub> = 1) to <strong>44.0%</strong> (&sigma;<sub>job</sub> = 2), guiding larger
+            multi-occupation study designs prior to any API spend.
           </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Vendor Balance</div>
+          <h3>Eliminated Double-Weighting</h3>
+          <p>
+            Fixed confirmatory target selection so each model family carries equal weight across pooled inference
+            and partial-conjunction tests.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Reproducibility</div>
+          <h3>Sorted Cluster Bootstrap</h3>
+          <p>
+            Eliminated multi-threaded set-order nondeterminism and hardened SHA-256 SQLite cache keys with
+            <code>max_tokens</code> and reasoning parameters.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Cost Governance</div>
+          <h3>Pre-Flight CLI Costing</h3>
+          <p>
+            Built-in <code>gatekeeper.cli estimate</code> computes exact call counts and USD budgets
+            (<code>smoke</code> $0.00; <code>pilot_r2</code> 30,572 calls / $15.61; <code>full</code> $155.61)
+            before any live request runs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>Audited Design-Diagnostic Figures ($0.00 Offline)</h2>
+      <p>
+        All figures below are deterministically regenerated offline via <code>python3 scripts/regenerate_public_figures.py</code>.
+      </p>
+
+      <div class="figure-card">
+        <img src="figures/fig02_statistical_power_curves.png" alt="Figure 2: Monte Carlo design power and crossed-target calibration audit" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 2 &mdash; Monte-Carlo Design Power &amp; Calibration Audit (1,000 Replications).</strong>
+          Left: fixed-target power across effect sizes for low vs. high occupation heterogeneity. Right: Type-I error
+          and 95% CI coverage comparing pre-fix Gaussian fallback, post-fix exact Student-<em>t</em>, and crossed random targets.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig02_statistical_power_curves.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig02_statistical_power_curves.svg">SVG</a>
+          <a href="figures/pdf/fig02_statistical_power_curves.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig03_student_t_and_budget_scaling.png" alt="Figure 3: Exact Student-t vs Gaussian quantiles and pre-flight cost budgets" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 3 &mdash; Exact Student-<em>t</em> Critical Values &amp; Pre-Flight Budget Estimates.</strong>
+          Left: two-sided 95% Student-<em>t</em> critical value vs. naive Gaussian 1.960 across cluster degrees of freedom.
+          Right: pre-flight CLI API budget projections across smoke, pilot, and full configurations.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig03_student_t_and_budget_scaling.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig03_student_t_and_budget_scaling.svg">SVG</a>
+          <a href="figures/pdf/fig03_student_t_and_budget_scaling.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig04_verification_and_bug_audit.png" alt="Figure 4: Canonical 65-test verification matrix" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 4 &mdash; Canonical v2.1 Verification Matrix.</strong> Summary of all 65/65 offline unit &amp;
+          statistical regression tests, loopback HTTP test, ruff lint cleanliness, and deterministic mock execution.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig04_verification_and_bug_audit.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig04_verification_and_bug_audit.svg">SVG</a>
+          <a href="figures/pdf/fig04_verification_and_bug_audit.pdf">PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <h2>Small-Cluster Design Explorer</h2>
+      <div class="formula-box">
+        df = J &minus; 1, &nbsp;&nbsp;&nbsp;&nbsp; CI<sub>95%</sub> = &Delta;&#770; &plusmn; t<sub>0.975, J&minus;1</sub> &middot; SE<sub>cluster</sub>
+      </div>
+      <p>
+        Explore how the number of independent evaluation occupations/tasks <em>J</em> affects small-cluster Student-<em>t</em>
+        CI width relative to a naive Gaussian <code>z = 1.960</code> interval:
+      </p>
+      <div class="calc-card">
+        <label for="jSlider"><strong>Independent Occupations / Task Clusters (J):</strong> <span id="jVal">12</span> (df = <span id="dfVal">11</span>)</label>
+        <input id="jSlider" type="range" min="4" max="48" step="2" value="12">
+        <div class="calc-grid">
+          <div class="calc-metric"><small>Approx. Student-t<sub>0.975, df</sub></small><strong id="tVal">2.201</strong></div>
+          <div class="calc-metric"><small>Extra Width vs. Gaussian z</small><strong id="widVal">+12.3%</strong></div>
+          <div class="calc-metric"><small>Design Regime</small><strong id="desVal">Small-Cluster (Need Exact t)</strong></div>
+          <div class="calc-metric"><small>Offline Cost to Simulate</small><strong>$0.00</strong></div>
         </div>
       </div>
     </section>
 
     <section id="limitations">
-      <h2>Scope Boundaries</h2>
+      <h2>Scope Boundaries &amp; Disclosures</h2>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Item</th><th>Status in v2.1 Public Baseline</th></tr>
+            <tr><th>Boundary</th><th>Verified Disclosure</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Mock Smoke Outputs</strong></td><td>Deterministic engineering sanity check only; zero scientific claims are derived from mock runs.</td></tr>
-            <tr><td><strong>Follow-Up Confirmatory Study</strong></td><td>Active unpublished manuscript work (next-generation defenses, multi-family confirmatory stats) is kept strictly separate from this baseline repository.</td></tr>
-            <tr><td><strong>Relation to ACL 2026</strong></td><td>Distinct independent project extending beyond explicit prompt injection to truth-constrained presentation shifts.</td></tr>
+            <tr><td><strong>Zero Live Empirical Results in v2.1</strong></td><td>All plots and smoke outputs in v2.1 are offline Monte-Carlo design diagnostics and mock sanity checks&mdash;never live LLM findings.</td></tr>
+            <tr><td><strong>Follow-Up Confirmatory Study Private</strong></td><td>Next-generation multi-model confirmatory experiments and defense manuscripts are maintained separately until publication.</td></tr>
+            <tr><td><strong>Zero-PII Synthetic Profiles</strong></td><td>Uses strictly synthetic structured profiles and rubrics; no real applicant r&eacute;sum&eacute;s or third-party PII appear in the repository.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section id="reproduce">
-      <h2>Offline Quick Start ($0.00 API Spend)</h2>
-<pre>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+      <h2>Reproducibility &amp; Offline Quick Start</h2>
+<pre>git clone https://github.com/preetb1199/Gatekeeper.git
+cd Gatekeeper
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -e ".[dev]"
 
-# Static lint &amp; offline unit tests
 ruff check .
-python3 -m pytest -q --ignore=tests/test_http_path.py
-
-# Pre-flight cost estimation &amp; deterministic mock smoke run
+python3 -m pytest -q --ignore=tests/test_http_path.py     # 65/65 offline tests
 python3 -m gatekeeper.cli estimate configs/pilot_r2.yaml
-python3 -m gatekeeper.cli run configs/smoke.yaml</pre>
+python3 -m gatekeeper.cli run configs/smoke.yaml          # $0.00 deterministic mock
+python3 scripts/regenerate_public_figures.py              # Regenerate all 4 figures</pre>
     </section>
 
-    <section id="citation">
-      <h2>Author &amp; Links</h2>
+    <section id="author">
+      <h2>Citation &amp; Author</h2>
+<pre>@software{baxi2026gatekeeper,
+  author  = {Baxi, Preet},
+  title   = {Gaming the Gatekeeper: Zero-PII Evaluation Harness for Truth-Constrained Optimization Against LLM Evaluators},
+  year    = {2026},
+  version = {2.1.0},
+  url     = {https://github.com/preetb1199/Gatekeeper},
+  note    = {Open-source research evaluation harness (not a peer-reviewed conference paper)}
+}</pre>
       <p>
         <strong>Preet Baxi</strong> &middot;
         <a href="https://www.preet-baxi.com/">Personal Website</a> &middot;
-        <a href="https://www.preet-baxi.com/research/">Research Directory</a> &middot;
-        <a href="https://www.preet-baxi.com/Prompt_Injection_ACL26/">ACL 2026 Companion Study</a>
+        <a href="https://www.preet-baxi.com/research/">All Research</a> &middot;
+        <a href="https://github.com/preetb1199/Gatekeeper">GitHub</a> &middot;
+        <a href="GATEKEEPER_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
       </p>
     </section>
   </main>
 
   <footer>
     Gaming the Gatekeeper v2.1 Evaluation Harness &middot; MIT License &middot;
+    <a href="https://github.com/preetb1199/Gatekeeper">GitHub</a> &middot;
     <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
   </footer>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('jSlider');
+      const z = 1.959964;
+      function approxT(df) {
+        // Cornish-Fisher expansion accurate to <0.002 for df >= 3
+        const z3 = z * z * z, z5 = z3 * z * z;
+        return z + (z3 + z) / (4 * df) + (5 * z5 + 16 * z3 + 3 * z) / (96 * df * df);
+      }
+      function update() {
+        const J = parseInt(slider.value, 10);
+        const df = J - 1;
+        const t = approxT(df);
+        const pct = ((t / z) - 1) * 100;
+        document.getElementById('jVal').textContent = String(J);
+        document.getElementById('dfVal').textContent = String(df);
+        document.getElementById('tVal').textContent = t.toFixed(3);
+        document.getElementById('widVal').textContent = '+' + pct.toFixed(1) + '%';
+        document.getElementById('desVal').textContent = J <= 16 ? 'Small-Cluster (Need Exact t)' : J <= 30 ? 'Moderate-Cluster' : 'Well-Powered Cluster';
+      }
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
 </body>
 </html>
