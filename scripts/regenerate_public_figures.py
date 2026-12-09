@@ -5,13 +5,14 @@ diagnostics ($0.00 API, zero unpublished confirmatory LLM results).
 """
 from __future__ import annotations
 
-import math
 from pathlib import Path
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
 import numpy as np
+from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_PNG = ROOT / "docs" / "figures"
@@ -47,7 +48,9 @@ def save_all(fig: plt.Figure, stem: str) -> None:
 
 def fig01_architecture_pipeline() -> None:
     fig, ax = plt.subplots(figsize=(13.2, 5.2))
-    ax.set_xlim(0, 13.2); ax.set_ylim(0, 5.2); ax.axis("off")
+    ax.set_xlim(0, 13.2)
+    ax.set_ylim(0, 5.2)
+    ax.axis("off")
 
     ax.text(0.25, 4.88, "Gaming the Gatekeeper v2.1 — Zero-PII Truth-Constrained Evaluation Harness",
             fontsize=13.2, fontweight="bold", color=NAVY_DARK)
@@ -104,7 +107,8 @@ def fig02_statistical_power_curves() -> None:
         ax1.text(x, y1 * 100 + 3.0, f"{y1*100:.1f}%", ha="center", fontsize=8.3, fontweight="bold", color=TEAL)
         if x > 0:
             ax1.text(x, y2 * 100 - 7.5, f"{y2*100:.1f}%", ha="center", fontsize=8.3, fontweight="bold", color=AMBER)
-    ax1.set_xticks(eff); ax1.set_xticklabels(["0.0 (Null)", "1.0 pt", "2.0 pts"])
+    ax1.set_xticks(eff)
+    ax1.set_xticklabels(["0.0 (Null)", "1.0 pt", "2.0 pts"])
     ax1.set_ylim(0, 112)
     ax1.set_xlabel("True Score Effect (Points)")
     ax1.set_ylabel("Simulated Rejection Rate / Power (%)")
@@ -115,7 +119,8 @@ def fig02_statistical_power_curves() -> None:
     regimes = ["Pre-Fix\nGaussian z\n(df=11)", "Post-Fix\nExact Student-t\n(Fixed Targets)", "Crossed Random\nTargets\n(1-Way Cluster)"]
     type1 = [7.3, 5.9, 16.3]
     cov = [91.6, 93.9, 75.2]
-    x = np.arange(len(regimes)); w = 0.35
+    x = np.arange(len(regimes))
+    w = 0.35
     b1 = ax2.bar(x - w / 2, type1, width=w, color=CRIMSON, edgecolor=NAVY_DARK, label="Type-I Error (Target 5%)")
     b2 = ax2.bar(x + w / 2, cov, width=w, color=SLATE, edgecolor=NAVY_DARK, label="95% CI Coverage (Target 95%)")
     for b, v in zip(b1, type1):
@@ -123,7 +128,8 @@ def fig02_statistical_power_curves() -> None:
     for b, v in zip(b2, cov):
         ax2.text(b.get_x() + b.get_width() / 2, v + 1.8, f"{v:.1f}%", ha="center", fontsize=8.2, fontweight="bold", color=NAVY_DARK)
     ax2.axhline(95.0, color=TEAL, ls="--", lw=1.2)
-    ax2.set_xticks(x); ax2.set_xticklabels(regimes, fontsize=8.2)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(regimes, fontsize=8.2)
     ax2.set_ylim(0, 112)
     ax2.set_ylabel("Percentage (%)")
     ax2.set_title("(B) Calibration & Crossed-Target Type-I Error Audit")
@@ -177,7 +183,6 @@ def fig04_verification_and_bug_audit() -> None:
         "Static Ruff Lint\n(0 Violations)",
         "Mock Smoke Pipeline\n(0 Paid API Calls)",
     ]
-    counts = [59, 6, 1, 100, 100]
     labels = ["59 / 59 PASS", "6 / 6 PASS", "1 / 1 PASS (loopback)", "100% Clean (0 issues)", "EXIT 0 ($0.00)"]
     y = np.arange(len(suites))[::-1]
     pct = [100, 100, 100, 100, 100]
@@ -185,7 +190,8 @@ def fig04_verification_and_bug_audit() -> None:
     ax.barh(y, pct, color=cols, edgecolor=NAVY_DARK, height=0.55, alpha=0.90)
     for yi, lab in zip(y, labels):
         ax.text(50, yi, lab, ha="center", va="center", fontsize=9.2, fontweight="bold", color="white")
-    ax.set_yticks(y); ax.set_yticklabels(suites, fontsize=8.8)
+    ax.set_yticks(y)
+    ax.set_yticklabels(suites, fontsize=8.8)
     ax.set_xlim(0, 105)
     ax.set_xlabel("Verification Status (%)")
     ax.set_title("Gatekeeper v2.1 Canonical Verification Matrix (65/65 Offline Tests + 7 Audited Statistical Fixes)")
